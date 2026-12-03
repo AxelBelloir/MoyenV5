@@ -4,8 +4,10 @@ let dataSend = "login";
 
 
 
-async function envoyerDonnees(payload) {
-  const response = await fetch("https://mon-serveur-python.onrender.com/api/traiter", {
+
+
+async function envoyerDonnees(payload,road) {
+  const response = await fetch("https://manager-cd7v.onrender.com"+road, {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
