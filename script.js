@@ -1,3 +1,23 @@
+async function envoyerDonnees(payload,road) {
+  const response = await fetch("https://manager-cd7v.onrender.com"+road, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify(payload),
+  });
+
+  if (!response.ok) {
+    throw new Error(`Erreur HTTP : ${response.status}`);
+  }
+
+  const resultat = await response.json();
+  return resultat;
+}
+
+
+
+
 const DIV_principal = ["overlay","DIV_home","DIV_login","DIV_average","DIV_chess"];
 let dataSend = "login";
 
@@ -28,21 +48,10 @@ function openDIV(DIV){ // Ferme les ancienne div et ouvre la nouvelle
   document.getElementById(DIV).style.display = "block";
 }
 
+function login(){
+  const data = ["name":document.getElementById("").value,"passxdocument.getElementById("").value];
+  envoyerDonnees(data,"/api/login");
+}
 
   
-async function envoyerDonnees(payload,road) {
-  const response = await fetch("https://manager-cd7v.onrender.com"+road, {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-    },
-    body: JSON.stringify(payload),
-  });
 
-  if (!response.ok) {
-    throw new Error(`Erreur HTTP : ${response.status}`);
-  }
-
-  const resultat = await response.json();
-  return resultat;
-}
