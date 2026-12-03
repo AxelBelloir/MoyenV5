@@ -48,9 +48,13 @@ function openDIV(DIV){ // Ferme les ancienne div et ouvre la nouvelle
   document.getElementById(DIV).style.display = "block";
 }
 
-function login(){
-  const data = ["name":document.getElementById("").value,"passxdocument.getElementById("").value];
-  envoyerDonnees(data,"/api/login");
+async function login(a){
+  const dataToSend = {
+    "name":document.getElementById("P_login1").value,
+    "pass":document.getElementById("P_login2").value,
+  };
+  const data = await envoyerDonnees(dataToSend,"/api/"+a);
+  console.log(data);
 }
 
   
