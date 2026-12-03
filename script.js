@@ -50,8 +50,8 @@ function openDIV(DIV){ // Ferme les ancienne div et ouvre la nouvelle
 
 async function login(){
   const dataToSend = {
-    "name":document.getElementById("P_login1").value,
-    "pass":document.getElementById("P_login2").value,
+    "name":document.getElementById("IN_login1").value,
+    "pass":document.getElementById("IN_login2").value,
   };
   const data = await envoyerDonnees(dataToSend,"/api/"+dataSend);
   console.log(data);
