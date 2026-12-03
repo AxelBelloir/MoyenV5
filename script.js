@@ -48,12 +48,12 @@ function openDIV(DIV){ // Ferme les ancienne div et ouvre la nouvelle
   document.getElementById(DIV).style.display = "block";
 }
 
-async function login(a){
+async function login(){
   const dataToSend = {
     "name":document.getElementById("P_login1").value,
     "pass":document.getElementById("P_login2").value,
   };
-  const data = await envoyerDonnees(dataToSend,"/api/"+a);
+  const data = await envoyerDonnees(dataToSend,"/api/"+dataSend);
   console.log(data);
 }
 
