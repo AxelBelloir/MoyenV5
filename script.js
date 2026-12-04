@@ -44,7 +44,7 @@ function createPage(){ // Change la page de Login vers Create et inversement (sa
   if(dataSend == "login"){elment = elmentTOcreate;} else {elment = elmentTOlogin;}
   dataSend = elment[0];
   document.getElementById("H2_login").textContent = elment[1];
-  document.getElementById("BUT_login1").textContent = elment[2];.
+  document.getElementById("BUT_login1").textContent = elment[2];
   document.getElementById("BUT_login2").textContent = elment[3];
 }
 function reinsertionText(){
