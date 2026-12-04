@@ -1,3 +1,4 @@
+let timeoutAlerte = null;
 async function envoyerDonnees(payload,road) {
   const response = await fetch("https://manager-cd7v.onrender.com"+road, {
     method: "POST",
@@ -14,17 +15,25 @@ async function envoyerDonnees(payload,road) {
   const resultat = await response.json();
   return resultat;
 }
-function divText(text){
-  const divAlerte = document.querySelector("#alerte");
-  document.getElementById("DIV_text_p").textContent = text;
-  setTimeout(() => {
+function divText(text) {
+  const divAlerte = document.querySelector(".DIV_text");
+  const paragraphe = document.getElementById("DIV_text_p");
+
+  paragraphe.textContent = text;
+  divAlerte.style.display = "block";
+
+  // Force un reflow pour que l'animation d'apparition joue bien à chaque appel
+  void divAlerte.offsetWidth;
+  divAlerte.classList.remove("est-cache");
+
+  clearTimeout(timeoutAlerte);
+  timeoutAlerte = setTimeout(() => {
     divAlerte.classList.add("est-cache");
   }, 3000);
 }
 
 
-
-const DIV_principal = ["overlay","DIV_home","DIV_login","DIV_average","DIV_chess","DIV_text"];
+const DIV_principal = ["overlay","DIV_home","DIV_login","DIV_average","DIV_chess"];
 let dataSend = "login";
 
 
@@ -35,7 +44,7 @@ function createPage(){ // Change la page de Login vers Create et inversement (sa
   if(dataSend == "login"){elment = elmentTOcreate;} else {elment = elmentTOlogin;}
   dataSend = elment[0];
   document.getElementById("H2_login").textContent = elment[1];
-  document.getElementById("BUT_login1").textContentObject { connect: true, data: (1) […], text: "Connexion reussie" } = elment[2];
+  document.getElementById("BUT_login1").textContent = elment[2];.
   document.getElementById("BUT_login2").textContent = elment[3];
 }
 function reinsertionText(){
