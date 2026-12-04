@@ -21,7 +21,7 @@
     left:0px;
     top:0px;
     background:none;
-    order-right: 1px solid #cccccc;
+    border-right: 1px solid #cccccc;
     backdrop-filter: blur(10px);
     -webkit-backdrop-filter: blur(10px);
     border-bottom: 1px solid rgba(226, 232, 240, 0.8);
@@ -32,26 +32,7 @@
     justify-content: center; 
     gap: 50px; 
 }
-.BUT_taskBar{.bandeau-haut {
-    position: fixed;
-    top: 16px;
-    left: 50%;
-    transform: translateX(-50%) scale(1);
-    transform-origin: top center;
-    opacity: 1;
-    padding: 12px 24px;
-    background: #1e293b;
-    color: #ffffff;
-    border-radius: 8px;
-    transition: transform 0.35s ease, opacity 0.35s ease;
-    pointer-events: none;
-  }
-
-  /* État masqué : la div se rétrécit vers le haut et s'efface */
-  .bandeau-haut.est-cache {
-    transform: translateX(-50%) scale(0);
-    opacity: 0;
-  }
+.BUT_taskBar{
     border:none;
     background:none;
     border-radius:10px;
@@ -104,7 +85,7 @@
     );
   background-origin: border-box;
   background-clip: padding-box, border-box;
-
+.P_text — left: 50%; right: 50%; avec position: absolute; : mettre à la fois left et right à 50% écr
   box-shadow: 0 10px 24px -4px rgba(0, 0, 0, 0.22); 
 }
 .H2_login{
@@ -194,7 +175,7 @@
 .P_text{
   position:absolute;
   left:50%;
-  right:50%;
+  top:50%;
   transform:translate(-50%,-50%);
 }
 
