@@ -1,4 +1,4 @@
-let timeoutAlerte = null;
+
 async function envoyerDonnees(payload,road) {
   const response = await fetch("https://manager-cd7v.onrender.com"+road, {
     method: "POST",
@@ -15,20 +15,31 @@ async function envoyerDonnees(payload,road) {
   const resultat = await response.json();
   return resultat;
 }
+let timeoutAlerte = null;
+let timeoutMasquage = null;
+
 function divText(text) {
   const divAlerte = document.querySelector(".DIV_text");
   const paragraphe = document.getElementById("DIV_text_p");
 
+  clearTimeout(timeoutAlerte);
+  clearTimeout(timeoutMasquage);
+
   paragraphe.textContent = text;
   divAlerte.style.display = "block";
+  divAlerte.classList.add("est-cache");
 
-  // Force un reflow pour que l'animation d'apparition joue bien à chaque appel
+  // Force le navigateur à appliquer l'état caché avant d'animer l'apparition
   void divAlerte.offsetWidth;
   divAlerte.classList.remove("est-cache");
 
-  clearTimeout(timeoutAlerte);
   timeoutAlerte = setTimeout(() => {
     divAlerte.classList.add("est-cache");
+
+    // Cache complètement après la fin de la transition (0.35s = 350ms)
+    timeoutMasquage = setTimeout(() => {
+      divAlerte.style.display = "none";
+    }, 350);
   }, 3000);
 }
 
