@@ -145,6 +145,7 @@
   position: fixed;
   top: 16px;
   left: 50%;
+  z-index: 10;
   transform: translateX(-50%) scale(1);
   transform-origin: top center;
   opacity: 1;
@@ -167,14 +168,9 @@
   transition: transform 0.35s ease, opacity 0.35s ease;
   pointer-events: none;
 }
+
 .DIV_text.est-cache {
   transform: translateX(-50%) scale(0);
   opacity: 0;
-}
-.P_text{
-  position:absolute;
-  left:50%;
-  top:50%;
-  transform:translate(-50%,-50%);
 }
 
