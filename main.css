@@ -105,15 +105,10 @@
   background-origin: border-box;
   background-clip: padding-box, border-box;
 
-  box-shadow: 0 10px 24px -4px rgba(0, 0, 0, 0.22);
+  box-shadow: 0 10px 24px -4px rgba(0, 0, 0, 0.22); 
 }
 .H2_login{
-    position: absolute;  const divAlerte = document.querySelector("#alerte");
-
-  // Attend 3000 ms (3 secondes) avant de déclencher la disparition
-  setTimeout(() => {
-    divAlerte.classList.add("est-cache");
-  }, 3000);
+    position: absolute; 
     top:125px;
     left:50px;
     font-family:MaPolice;
