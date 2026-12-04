@@ -14,11 +14,17 @@ async function envoyerDonnees(payload,road) {
   const resultat = await response.json();
   return resultat;
 }
+function divText(text){
+  const divAlerte = document.querySelector("#alerte");
+  document.getElementById("DIV_text_p").textContent = text;
+  setTimeout(() => {
+    divAlerte.classList.add("est-cache");
+  }, 3000);
+}
 
 
 
-
-const DIV_principal = ["overlay","DIV_home","DIV_login","DIV_average","DIV_chess"];
+const DIV_principal = ["overlay","DIV_home","DIV_login","DIV_average","DIV_chess","DIV_text"];
 let dataSend = "login";
 
 
@@ -29,7 +35,7 @@ function createPage(){ // Change la page de Login vers Create et inversement (sa
   if(dataSend == "login"){elment = elmentTOcreate;} else {elment = elmentTOlogin;}
   dataSend = elment[0];
   document.getElementById("H2_login").textContent = elment[1];
-  document.getElementById("BUT_login1").textContent = elment[2];
+  document.getElementById("BUT_login1").textContentObject { connect: true, data: (1) […], text: "Connexion reussie" } = elment[2];
   document.getElementById("BUT_login2").textContent = elment[3];
 }
 function reinsertionText(){
@@ -54,8 +60,16 @@ async function login(){
     "pass":document.getElementById("IN_login2").value,
   };
   const data = await envoyerDonnees(dataToSend,"/api/"+dataSend);
-  console.log(data);
+  if(data["connect"]){
+    document.getElementById("BUT_login_settings").textContent = dataToSend["name"];
+    document.getElementById("BUT_login").style.display = "none";
+    document.getElementById("BUT_login_settings").style.display = "block";
+    openDIV("DIV_home");
+    console.log(data["text"]);
+    divText(data["text"];
+  }
 }
+
 
   
 
