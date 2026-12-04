@@ -66,7 +66,7 @@ async function login(){
     document.getElementById("BUT_login_settings").style.display = "block";
     openDIV("DIV_home");
     console.log(data["text"]);
-    divText(data["text"];
+    divText(data["text"]);
   }
 }
 
