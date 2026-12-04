@@ -32,7 +32,26 @@
     justify-content: center; 
     gap: 50px; 
 }
-.BUT_taskBar{
+.BUT_taskBar{.bandeau-haut {
+    position: fixed;
+    top: 16px;
+    left: 50%;
+    transform: translateX(-50%) scale(1);
+    transform-origin: top center;
+    opacity: 1;
+    padding: 12px 24px;
+    background: #1e293b;
+    color: #ffffff;
+    border-radius: 8px;
+    transition: transform 0.35s ease, opacity 0.35s ease;
+    pointer-events: none;
+  }
+
+  /* État masqué : la div se rétrécit vers le haut et s'efface */
+  .bandeau-haut.est-cache {
+    transform: translateX(-50%) scale(0);
+    opacity: 0;
+  }
     border:none;
     background:none;
     border-radius:10px;
@@ -89,7 +108,12 @@
   box-shadow: 0 10px 24px -4px rgba(0, 0, 0, 0.22);
 }
 .H2_login{
-    position: absolute;
+    position: absolute;  const divAlerte = document.querySelector("#alerte");
+
+  // Attend 3000 ms (3 secondes) avant de déclencher la disparition
+  setTimeout(() => {
+    divAlerte.classList.add("est-cache");
+  }, 3000);
     top:125px;
     left:50px;
     font-family:MaPolice;
@@ -125,19 +149,57 @@
 .IN_login2{top:62.5%;}
 
 .BUT_login{
-  position:absolute;
-  bottom:7.5%;
-  height:10%;
-  width:15%;
-  background:none;
-  border:none;
-  border-radius:10px;
-  font-family:MaPolice;
-  font-size:20px;
+   position:absolute;
+   bottom:7.5%;
+   height:10%;
+   width:15%;
+   background:none;
+   border:none;
+   border-radius:10px;
+   font-family:MaPolice;
+   font-size:20px;
 }
 .BUT_login:hover{
     background:#F2EFEB;                                                                                                                                                                                                                                                                                                                                    
 }
 .BUT_login1{left:50px;width:20%;}
 .BUT_login2{right:50px;}
+
+
+.DIV_text {
+  position: fixed;
+  top: 16px;
+  left: 50%;
+  transform: translateX(-50%) scale(1);
+  transform-origin: top center;
+  opacity: 1;
+  padding: 12px 24px;
+  border: 3px solid transparent;
+  border-radius: 8px;
+  color: #1e293b;
+  background-image:
+    linear-gradient(#ffffff, #ffffff),
+    linear-gradient(
+      135deg,
+      #ff512f,
+      #dd2476,
+      #7b2cbf,
+      #00b4d8,
+      #06d6a0
+    );
+  background-origin: padding-box, border-box;
+  background-clip: padding-box, border-box;
+  transition: transform 0.35s ease, opacity 0.35s ease;
+  pointer-events: none;
+}
+.DIV_text.est-cache {
+  transform: translateX(-50%) scale(0);
+  opacity: 0;
+}
+.P_text{
+  position:absolute;
+  left:50%;
+  right:50%;
+  transform:translate(-50%,-50%);
+}
 
