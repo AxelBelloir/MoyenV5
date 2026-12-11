@@ -176,4 +176,9 @@
   transform:translateX(-50%);
   font-family:MaPolice;
   background: none;
+  font-size:20px;
+}
+.DIV_moyenne_BUT1:hover{
+    transform: scale(1.25);
+    background:#F2EFEB;                                                                                                                                                                                                                                                                                                                                    
 }
