@@ -182,3 +182,11 @@
     transform: translateX(-50%) scale(1.25);
     background:#F2EFEB;                                                                                                                                                                                                                                                                                                                                    
 }
+
+.DIV_moyenne_datalist{
+  position:absolute;
+  left:50%;
+  top:30%;
+  transform:translateX(-50%);
+  
+}
