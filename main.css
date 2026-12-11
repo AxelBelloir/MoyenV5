@@ -178,8 +178,8 @@
   width:20%;
   height:35%;
   position:absolute;
-  right:10px;
-  bottom:5px;
+  right:25px;
+  bottom:15px;
   border: 3px solid transparent;
   border-radius:8px;
   color: #1e293b;
@@ -195,5 +195,6 @@
     );
   background-origin: padding-box, border-box;
   background-clip: padding-box, border-box;
+  box-shadow: 0 10px 24px -4px rgba(0, 0, 0, 0.22); 
 }
 
