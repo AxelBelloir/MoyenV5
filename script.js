@@ -107,7 +107,7 @@ async function testServ() {
     divText(data.text || "Serveur connecté !");
   } catch (erreur) {
     console.error(erreur);
-    divText("Erreur de connexion au serveur.");
+    divText("Erreur de connexion au serveur. Attendez que nos equipes interviennent");
   }
 }
 testServ();
