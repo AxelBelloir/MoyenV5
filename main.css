@@ -174,3 +174,26 @@
   opacity: 0;
 }
 
+.DIV_moyenneIN{
+  width:20%;
+  height:35%;
+  position:absolute;
+  right:10px;
+  bottom:5px;
+  border: 3px solid transparent;
+  border-radius:8px;
+  color: #1e293b;
+  background-image:
+    linear-gradient(#ffffff, #ffffff),
+    linear-gradient(
+      135deg,
+      #ff512f,
+      #dd2476,
+      #7b2cbf,
+      #00b4d8,
+      #06d6a0
+    );
+  background-origin: padding-box, border-box;
+  background-clip: padding-box, border-box;
+}
+
