@@ -103,13 +103,13 @@ async function testServ() {
   divAlerte.classList.remove("est-cache");
 
   try {
-    const res = await envoyerDonnees({}, "/api/test");
-    divText(res.text || "Serveur connecté !");
+    const data = await envoyerDonnees({}, "/api/test");
+    divText(data.text || "Serveur connecté !");
   } catch (erreur) {
     console.error(erreur);
     divText("Erreur de connexion au serveur.");
   }
 }
-
+testServ();
   
 
