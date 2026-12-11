@@ -179,6 +179,6 @@
   font-size:20px;
 }
 .DIV_moyenne_BUT1:hover{
-    transform: scale(1.25);
+    transform: translateX(-50%) scale(1.25);
     background:#F2EFEB;                                                                                                                                                                                                                                                                                                                                    
 }
