@@ -89,7 +89,27 @@ async function login(){
     divText(data["text"]);
   }
 }
+async function testServ() {
+  const divAlerte = document.querySelector(".DIV_text");
+  const paragraphe = document.getElementById("DIV_text_p");
 
+  clearTimeout(timeoutAlerte);
+  clearTimeout(timeoutMasquage);
+
+  paragraphe.textContent = "Connexion au serveur en cours...";
+  divAlerte.style.display = "block";
+  divAlerte.classList.add("est-cache");
+  void divAlerte.offsetWidth;
+  divAlerte.classList.remove("est-cache");
+
+  try {
+    const res = await envoyerDonnees({}, "/api/test");
+    divText(res.text || "Serveur connecté !");
+  } catch (erreur) {
+    console.error(erreur);
+    divText("Erreur de connexion au serveur.");
+  }
+}
 
   
 
